@@ -3,11 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Claude Code for Executives</title>
+<title>How to Build 10x Faster with Claude Code</title>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { font-size: 18px; }
 
   body {
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -23,9 +25,10 @@
     justify-content: center;
     align-items: center;
     height: 100vh;
-    padding: 60px 120px;
+    padding: 5vh 8vw;
     text-align: center;
     animation: fadeIn 0.4s ease;
+    overflow-y: auto;
   }
 
   .slide.active { display: flex; }
@@ -36,26 +39,26 @@
   }
 
   h1 {
-    font-size: 3.2rem;
+    font-size: clamp(2.2rem, 5vw, 4.5rem);
     font-weight: 700;
     letter-spacing: -0.03em;
     line-height: 1.15;
-    margin-bottom: 24px;
+    margin-bottom: 1.5rem;
   }
 
   h2 {
-    font-size: 2.4rem;
+    font-size: clamp(1.8rem, 4vw, 3.2rem);
     font-weight: 600;
     letter-spacing: -0.02em;
     line-height: 1.2;
-    margin-bottom: 32px;
+    margin-bottom: 1.5rem;
   }
 
   .subtitle {
-    font-size: 1.35rem;
+    font-size: clamp(1.1rem, 2vw, 1.6rem);
     color: #999;
     font-weight: 300;
-    max-width: 700px;
+    max-width: 80vw;
     line-height: 1.6;
   }
 
@@ -67,41 +70,41 @@
 
   .steps {
     text-align: left;
-    max-width: 800px;
+    max-width: 85vw;
     width: 100%;
   }
 
   .step {
     display: flex;
     align-items: flex-start;
-    gap: 24px;
-    margin-bottom: 36px;
+    gap: 1.2rem;
+    margin-bottom: 2rem;
   }
 
   .step-number {
     flex-shrink: 0;
-    width: 44px;
-    height: 44px;
+    width: 52px;
+    height: 52px;
     border-radius: 50%;
     background: rgba(212, 165, 116, 0.15);
     border: 1.5px solid rgba(212, 165, 116, 0.4);
     color: #D4A574;
     font-weight: 600;
-    font-size: 1.1rem;
+    font-size: 1.2rem;
     display: flex;
     align-items: center;
     justify-content: center;
   }
 
   .step-content h3 {
-    font-size: 1.25rem;
+    font-size: clamp(1.1rem, 2vw, 1.5rem);
     font-weight: 600;
-    margin-bottom: 6px;
+    margin-bottom: 0.4rem;
   }
 
   .step-content p {
     color: #888;
-    font-size: 1rem;
+    font-size: clamp(0.95rem, 1.5vw, 1.2rem);
     line-height: 1.5;
   }
 
@@ -109,14 +112,15 @@
     background: #1a1b26;
     border: 1px solid #2a2b3d;
     border-radius: 12px;
-    padding: 20px 28px;
+    padding: 1.2rem 1.6rem;
     font-family: 'JetBrains Mono', monospace;
-    font-size: 1.15rem;
+    font-size: clamp(1rem, 1.8vw, 1.4rem);
     color: #c0caf5;
-    margin: 10px 0;
+    margin: 0.6rem 0;
     text-align: left;
     display: inline-block;
     max-width: 100%;
+    word-break: break-all;
   }
 
   .code-block .prompt { color: #9ECE6A; }
@@ -126,8 +130,8 @@
   .commands-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 24px;
-    max-width: 900px;
+    gap: 1.4rem;
+    max-width: 85vw;
     width: 100%;
     text-align: left;
   }
@@ -136,7 +140,7 @@
     background: #1a1b26;
     border: 1px solid #2a2b3d;
     border-radius: 14px;
-    padding: 28px;
+    padding: 1.6rem;
     transition: border-color 0.2s;
   }
 
@@ -144,14 +148,14 @@
 
   .command-name {
     font-family: 'JetBrains Mono', monospace;
-    font-size: 1.2rem;
+    font-size: clamp(1.1rem, 1.8vw, 1.5rem);
     font-weight: 500;
-    margin-bottom: 10px;
+    margin-bottom: 0.6rem;
   }
 
   .command-desc {
     color: #888;
-    font-size: 0.95rem;
+    font-size: clamp(0.9rem, 1.4vw, 1.15rem);
     line-height: 1.55;
   }
 
@@ -159,23 +163,23 @@
     background: linear-gradient(135deg, rgba(247, 118, 142, 0.08), rgba(187, 154, 247, 0.08));
     border: 1px solid rgba(247, 118, 142, 0.2);
     border-radius: 16px;
-    padding: 40px 48px;
-    max-width: 820px;
+    padding: 2rem 2.5rem;
+    max-width: 85vw;
     text-align: left;
   }
 
   .big-flag h3 {
     font-family: 'JetBrains Mono', monospace;
-    font-size: 1.1rem;
+    font-size: clamp(1rem, 1.6vw, 1.3rem);
     color: #F7768E;
-    margin-bottom: 16px;
+    margin-bottom: 1rem;
   }
 
   .big-flag p {
     color: #bbb;
-    font-size: 1.05rem;
+    font-size: clamp(0.95rem, 1.5vw, 1.2rem);
     line-height: 1.7;
-    margin-bottom: 12px;
+    margin-bottom: 0.8rem;
   }
 
   .big-flag p:last-child { margin-bottom: 0; }
@@ -183,36 +187,36 @@
   .benefit-list {
     list-style: none;
     text-align: left;
-    max-width: 700px;
+    max-width: 80vw;
   }
 
   .benefit-list li {
-    font-size: 1.15rem;
-    padding: 14px 0;
+    font-size: clamp(1.05rem, 1.8vw, 1.4rem);
+    padding: 1rem 0;
     border-bottom: 1px solid #1a1b26;
     color: #ccc;
     display: flex;
     align-items: center;
-    gap: 16px;
+    gap: 1.2rem;
   }
 
   .benefit-list li:last-child { border-bottom: none; }
 
   .benefit-icon {
     flex-shrink: 0;
-    width: 36px;
-    height: 36px;
-    border-radius: 8px;
+    width: 48px;
+    height: 48px;
+    border-radius: 10px;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 1.1rem;
+    font-size: 1.4rem;
   }
 
   .nav {
     position: fixed;
-    bottom: 32px;
-    right: 40px;
+    bottom: 24px;
+    right: 24px;
     display: flex;
     gap: 8px;
     align-items: center;
@@ -223,10 +227,10 @@
     background: #1a1b26;
     border: 1px solid #2a2b3d;
     color: #888;
-    width: 44px;
-    height: 44px;
+    width: 48px;
+    height: 48px;
     border-radius: 10px;
-    font-size: 1.1rem;
+    font-size: 1.2rem;
     cursor: pointer;
     transition: all 0.2s;
     display: flex;
@@ -237,19 +241,19 @@
   .nav button:hover { background: #24253a; color: #ccc; border-color: #3a3b5d; }
 
   .slide-counter {
-    font-size: 0.85rem;
+    font-size: 1rem;
     color: #555;
     font-variant-numeric: tabular-nums;
-    min-width: 50px;
+    min-width: 60px;
     text-align: center;
   }
 
   .logo-area {
-    margin-bottom: 32px;
+    margin-bottom: 2rem;
   }
 
   .logo-area span {
-    font-size: 3rem;
+    font-size: clamp(2.5rem, 5vw, 4rem);
     display: inline-block;
     background: linear-gradient(135deg, #D4A574, #F7768E);
     -webkit-background-clip: text;
@@ -260,13 +264,13 @@
   .slide.left-aligned {
     align-items: flex-start;
     text-align: left;
-    padding-left: 140px;
+    padding-left: 10vw;
   }
 
   .two-col {
     display: flex;
-    gap: 60px;
-    max-width: 1000px;
+    gap: 2rem;
+    max-width: 85vw;
     width: 100%;
     text-align: left;
   }
@@ -277,85 +281,150 @@
     background: rgba(158, 206, 106, 0.06);
     border: 1px solid rgba(158, 206, 106, 0.2);
     border-radius: 12px;
-    padding: 20px 24px;
-    margin-top: 16px;
-    font-size: 0.95rem;
+    padding: 1.2rem 1.5rem;
+    margin-top: 1rem;
+    font-size: clamp(0.9rem, 1.4vw, 1.15rem);
     color: #9ECE6A;
     line-height: 1.5;
   }
 
   .full-width-steps {
     text-align: left;
-    max-width: 900px;
+    max-width: 85vw;
     width: 100%;
   }
 
   .prereq-item {
     display: flex;
     align-items: center;
-    gap: 20px;
-    padding: 20px 0;
+    gap: 1.2rem;
+    padding: 1.2rem 0;
     border-bottom: 1px solid #1a1b26;
   }
 
   .prereq-item:last-child { border-bottom: none; }
 
   .prereq-icon {
-    width: 48px;
-    height: 48px;
+    width: 56px;
+    height: 56px;
     border-radius: 12px;
     background: #1a1b26;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 1.4rem;
+    font-size: 1.6rem;
     flex-shrink: 0;
   }
 
   .prereq-text h3 {
-    font-size: 1.15rem;
+    font-size: clamp(1.1rem, 1.8vw, 1.4rem);
     font-weight: 600;
-    margin-bottom: 4px;
+    margin-bottom: 0.3rem;
   }
 
   .prereq-text p {
     color: #777;
-    font-size: 0.95rem;
+    font-size: clamp(0.9rem, 1.4vw, 1.15rem);
   }
 
   .highlight-box {
     background: rgba(122, 162, 247, 0.06);
     border: 1px solid rgba(122, 162, 247, 0.2);
     border-radius: 12px;
-    padding: 24px 28px;
-    margin-top: 20px;
-    max-width: 800px;
+    padding: 1.5rem 2rem;
+    margin-top: 1.2rem;
+    max-width: 85vw;
     text-align: left;
   }
 
   .highlight-box p {
     color: #aaa;
-    font-size: 1rem;
+    font-size: clamp(1rem, 1.6vw, 1.3rem);
     line-height: 1.6;
+  }
+
+  /* Typing animation */
+  .typing-line {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+
+  .typing-line .typed {
+    display: inline-block;
+    overflow: hidden;
+    white-space: nowrap;
+    width: 0;
+    border-right: 2px solid #c0caf5;
+    animation: none;
+  }
+
+  .slide.active .typing-line .typed {
+    animation: typeText var(--type-duration, 1.5s) steps(var(--type-steps, 20), end) var(--type-delay, 0.5s) forwards,
+               blinkCaret 0.6s step-end infinite;
+  }
+
+  .slide.active .typing-line .typed.no-caret {
+    animation: typeText var(--type-duration, 1.5s) steps(var(--type-steps, 20), end) var(--type-delay, 0.5s) forwards;
+    border-right: none;
+  }
+
+  @keyframes typeText {
+    from { width: 0; }
+    to { width: 100%; }
+  }
+
+  @keyframes blinkCaret {
+    50% { border-color: transparent; }
+  }
+
+  /* Responsive: tablets and phones */
+  @media (max-width: 768px) {
+    html { font-size: 16px; }
+
+    .slide { padding: 4vh 6vw; }
+
+    .commands-grid { grid-template-columns: 1fr !important; gap: 1rem; }
+
+    .two-col { flex-direction: column; gap: 1.2rem; }
+
+    .step { gap: 0.8rem; margin-bottom: 1.4rem; }
+
+    .step-number { width: 40px; height: 40px; font-size: 1rem; }
+
+    .command-card { padding: 1.2rem; }
+
+    .big-flag { padding: 1.4rem 1.6rem; }
+
+    .nav { bottom: 12px; right: 12px; }
+    .nav button { width: 40px; height: 40px; }
+
+    .benefit-icon { width: 40px; height: 40px; }
+
+    .prereq-icon { width: 44px; height: 44px; }
   }
 </style>
 </head>
 <body>
 
-<!-- Slide 1: Title -->
+<!-- Slide 1: VCN Logo -->
 <div class="slide active" id="slide-1">
-  <div class="logo-area">
-    <span>&gt;_</span>
-  </div>
-  <h1>Claude Code<br><span class="accent">for Executives</span></h1>
+  <img src="vcn-logo.png" alt="VCN" style="height: clamp(250px, 50vw, 500px);">
+</div>
+
+<!-- Slide 2: Title -->
+<div class="slide" id="slide-2">
+  <h1>How to Build <span class="accent">10x Faster</span><br>with Claude Code</h1>
   <p class="subtitle">
     How to install and use Anthropic's AI coding assistant<br>
     to 10x your productivity &mdash; no coding experience required.
   </p>
 </div>
 
-<!-- Slide 2: What is Claude Code -->
-<div class="slide" id="slide-2">
+<!-- Slide 3: What is Claude Code -->
+<div class="slide" id="slide-3">
   <h2>What is <span class="accent">Claude Code</span>?</h2>
   <p class="subtitle" style="margin-bottom: 40px;">
     A terminal-based AI assistant that lives in your computer.<br>
@@ -381,39 +450,47 @@
   </ul>
 </div>
 
-<!-- Slide 3: Pricing -->
-<div class="slide" id="slide-3">
+<!-- Slide 4: Pricing -->
+<div class="slide" id="slide-4">
   <h2>How Much Does It <span class="accent">Cost</span>?</h2>
-  <p class="subtitle" style="margin-bottom: 36px;">Two ways to get access.</p>
-  <div class="commands-grid" style="max-width: 820px;">
-    <div class="command-card" style="border-color: rgba(158,206,106,0.3);">
-      <div class="command-name accent-green">Claude Max Subscription</div>
-      <div class="command-desc" style="margin-bottom: 16px;">
-        Subscribe at <strong style="color:#ccc;">claude.ai</strong> and use Claude Code included in your plan.
-      </div>
-      <div style="font-size: 2rem; font-weight: 700; color: #9ECE6A; margin-bottom: 8px;">$100<span style="font-size: 1rem; color: #666; font-weight: 400;">/mo</span></div>
+  <p class="subtitle" style="margin-bottom: 1.5rem;">Claude Max subscriptions include Claude Code. Pick your tier.</p>
+  <div class="commands-grid" style="grid-template-columns: 1fr 1fr 1fr 1fr; max-width: 90vw;">
+    <div class="command-card">
+      <div class="command-name accent-blue">Pro</div>
+      <div style="font-size: clamp(1.6rem, 3vw, 2.4rem); font-weight: 700; color: #7AA2F7; margin: 0.5rem 0;">$20<span style="font-size: clamp(0.8rem, 1.2vw, 1rem); color: #666; font-weight: 400;">/mo</span></div>
       <div class="command-desc">
-        Easiest option. No usage tracking, just a flat monthly fee. Also gets you claude.ai access.
+        Basic access to Claude Code with limited usage. Good for trying it out.
       </div>
     </div>
-    <div class="command-card" style="border-color: rgba(122,162,247,0.3);">
-      <div class="command-name accent-blue">API Credits (Pay-as-you-go)</div>
-      <div class="command-desc" style="margin-bottom: 16px;">
-        Add credits at <strong style="color:#ccc;">console.anthropic.com</strong> and pay per usage.
-      </div>
-      <div style="font-size: 2rem; font-weight: 700; color: #7AA2F7; margin-bottom: 8px;">Pay per use</div>
+    <div class="command-card" style="border-color: rgba(158,206,106,0.3);">
+      <div class="command-name accent-green">Max 5x</div>
+      <div style="font-size: clamp(1.6rem, 3vw, 2.4rem); font-weight: 700; color: #9ECE6A; margin: 0.5rem 0;">$100<span style="font-size: clamp(0.8rem, 1.2vw, 1rem); color: #666; font-weight: 400;">/mo</span></div>
       <div class="command-desc">
-        More flexible. You only pay for what you use. Good for occasional users or teams with billing controls.
+        5x the usage of Pro. The sweet spot for daily users.
+      </div>
+    </div>
+    <div class="command-card" style="border-color: rgba(212,165,116,0.3);">
+      <div class="command-name accent">Max 20x</div>
+      <div style="font-size: clamp(1.6rem, 3vw, 2.4rem); font-weight: 700; color: #D4A574; margin: 0.5rem 0;">$200<span style="font-size: clamp(0.8rem, 1.2vw, 1rem); color: #666; font-weight: 400;">/mo</span></div>
+      <div class="command-desc">
+        20x the usage of Pro. For power users and heavy workloads.
+      </div>
+    </div>
+    <div class="command-card" style="border-color: rgba(187,154,247,0.3);">
+      <div class="command-name accent-purple">API Credits</div>
+      <div style="font-size: clamp(1.6rem, 3vw, 2.4rem); font-weight: 700; color: #BB9AF7; margin: 0.5rem 0;">Pay per use</div>
+      <div class="command-desc">
+        Add credits at <strong style="color:#ccc;">console.anthropic.com</strong>. Full control over spending.
       </div>
     </div>
   </div>
-  <div class="tip-box" style="max-width: 820px; margin-top: 28px;">
-    Either way, you'll need an Anthropic account. Create one at <strong>claude.ai</strong> &mdash; it takes 30 seconds.
+  <div class="tip-box" style="max-width: 90vw; margin-top: 1.5rem;">
+    All Max plans include claude.ai chat access. Create an account at <strong>claude.ai</strong> &mdash; it takes 30 seconds.
   </div>
 </div>
 
-<!-- Slide 4: What You Need -->
-<div class="slide" id="slide-4">
+<!-- Slide 5: What You Need -->
+<div class="slide" id="slide-5">
   <h2>What You Need <span class="accent">Installed</span></h2>
   <p class="subtitle" style="margin-bottom: 36px;">Two things. That's it.</p>
   <div class="full-width-steps">
@@ -425,20 +502,41 @@
       </div>
     </div>
     <div class="prereq-item">
-      <div class="prereq-icon">&#128187;</div>
       <div class="prereq-text">
-        <h3>2. A Terminal</h3>
-        <p>Mac: <strong style="color:#aaa;">Terminal.app</strong> (already installed) &nbsp;|&nbsp; Windows: <strong style="color:#aaa;">PowerShell</strong> (already installed)</p>
+        <h3>2. A Terminal <span style="color:#666; font-weight:400;">(already on your computer)</span></h3>
+      </div>
+    </div>
+    <div style="display: flex; gap: 1.5rem; margin-top: 0.5rem;">
+      <div class="command-card" style="flex: 1; display: flex; align-items: center; gap: 1.2rem; padding: 1.2rem 1.6rem;">
+        <svg width="48" height="48" viewBox="0 0 48 48" fill="none" style="flex-shrink:0;">
+          <rect width="48" height="48" rx="10" fill="#1a1a1a"/>
+          <rect x="2" y="2" width="44" height="44" rx="9" fill="#000" stroke="#333" stroke-width="1"/>
+          <text x="8" y="18" fill="#9ECE6A" font-family="monospace" font-size="11" font-weight="bold">&gt;_</text>
+          <rect x="6" y="22" width="36" height="1" fill="#333"/>
+          <text x="8" y="32" fill="#666" font-family="monospace" font-size="8">$ claude</text>
+        </svg>
+        <div>
+          <div style="font-weight: 600; font-size: clamp(1rem, 1.6vw, 1.3rem); margin-bottom: 0.2rem;">Mac: Terminal</div>
+          <div class="command-desc">Open Spotlight (<strong style="color:#ccc;">Cmd + Space</strong>), type "Terminal", hit Enter</div>
+        </div>
+      </div>
+      <div class="command-card" style="flex: 1; display: flex; align-items: center; gap: 1.2rem; padding: 1.2rem 1.6rem;">
+        <svg width="48" height="48" viewBox="0 0 48 48" fill="none" style="flex-shrink:0;">
+          <rect width="48" height="48" rx="10" fill="#012456"/>
+          <path d="M12 16 L22 22 L12 28 Z" fill="#7AA2F7" opacity="0.9"/>
+          <rect x="24" y="26" width="14" height="2" rx="1" fill="#7AA2F7" opacity="0.7"/>
+        </svg>
+        <div>
+          <div style="font-weight: 600; font-size: clamp(1rem, 1.6vw, 1.3rem); margin-bottom: 0.2rem;">Windows: PowerShell</div>
+          <div class="command-desc">Click Start, type "PowerShell", hit Enter</div>
+        </div>
       </div>
     </div>
   </div>
-  <div class="tip-box" style="max-width: 700px; margin-top: 28px;">
-    Tip: If you're on a Mac, open Spotlight (Cmd + Space), type "Terminal", and hit Enter.
-  </div>
 </div>
 
-<!-- Slide 5: Terminal Basics -->
-<div class="slide" id="slide-5">
+<!-- Slide 6: Terminal Basics -->
+<div class="slide" id="slide-6">
   <h2>Terminal <span class="accent-purple">Basics</span></h2>
   <p class="subtitle" style="margin-bottom: 28px;">Four commands you'll use every day. That's all you need to know.</p>
   <div class="commands-grid" style="max-width: 920px;">
@@ -447,7 +545,7 @@
       <div class="command-desc" style="margin-bottom: 10px;">
         <strong style="color:#ccc;">Print Working Directory</strong> &mdash; shows you where you currently are on your computer.
       </div>
-      <div class="code-block" style="font-size: 0.9rem; padding: 10px 14px; width: 100%;">
+      <div class="code-block" style="font-size: clamp(0.85rem, 1.3vw, 1.1rem); padding: 0.7rem 1rem; width: 100%;">
         <span class="prompt">$</span> pwd<br><span class="comment">/Users/you/Documents</span>
       </div>
     </div>
@@ -456,7 +554,7 @@
       <div class="command-desc" style="margin-bottom: 10px;">
         <strong style="color:#ccc;">List</strong> &mdash; shows all files and folders in your current location.
       </div>
-      <div class="code-block" style="font-size: 0.9rem; padding: 10px 14px; width: 100%;">
+      <div class="code-block" style="font-size: clamp(0.85rem, 1.3vw, 1.1rem); padding: 0.7rem 1rem; width: 100%;">
         <span class="prompt">$</span> ls<br><span class="comment">my-project/  notes.txt  budget.xlsx</span>
       </div>
     </div>
@@ -465,7 +563,7 @@
       <div class="command-desc" style="margin-bottom: 10px;">
         <strong style="color:#ccc;">Change Directory</strong> &mdash; move into a folder. Use <code style="color:#F7768E;">cd ..</code> to go back up.
       </div>
-      <div class="code-block" style="font-size: 0.9rem; padding: 10px 14px; width: 100%;">
+      <div class="code-block" style="font-size: clamp(0.85rem, 1.3vw, 1.1rem); padding: 0.7rem 1rem; width: 100%;">
         <span class="prompt">$</span> cd my-project<br><span class="prompt">$</span> cd .. &nbsp;<span class="comment"># go back up</span>
       </div>
     </div>
@@ -474,15 +572,15 @@
       <div class="command-desc" style="margin-bottom: 10px;">
         <strong style="color:#ccc;">Make Directory</strong> &mdash; creates a new folder.
       </div>
-      <div class="code-block" style="font-size: 0.9rem; padding: 10px 14px; width: 100%;">
+      <div class="code-block" style="font-size: clamp(0.85rem, 1.3vw, 1.1rem); padding: 0.7rem 1rem; width: 100%;">
         <span class="prompt">$</span> mkdir my-new-project<br><span class="prompt">$</span> cd my-new-project
       </div>
     </div>
   </div>
 </div>
 
-<!-- Slide 6: Install Node.js -->
-<div class="slide" id="slide-6">
+<!-- Slide 7: Install Node.js -->
+<div class="slide" id="slide-7">
   <h2>Install <span class="accent-green">Node.js</span></h2>
   <div class="steps" style="margin-top: 12px;">
     <div class="step">
@@ -513,32 +611,32 @@
   </div>
 </div>
 
-<!-- Slide 7: Install Claude Code -->
-<div class="slide" id="slide-7">
+<!-- Slide 8: Install Claude Code -->
+<div class="slide" id="slide-8">
   <h2>Install <span class="accent">Claude Code</span></h2>
   <p class="subtitle" style="margin-bottom: 32px;">One command. Copy, paste, enter.</p>
-  <div class="code-block" style="font-size: 1.3rem; padding: 28px 36px;">
-    <span class="prompt">$</span> npm install -g @anthropic-ai/claude-code
+  <div class="code-block" style="font-size: clamp(1.1rem, 2vw, 1.6rem); padding: 1.5rem 2rem;">
+    <div class="typing-line"><span class="prompt">$ </span><span class="typed no-caret" style="--type-steps: 40; --type-duration: 2s; --type-delay: 0.5s;">npm install -g @anthropic-ai/claude-code</span></div>
   </div>
   <p style="color: #666; margin-top: 20px; font-size: 0.95rem;">
     This installs Claude Code globally on your machine.
   </p>
   <div style="margin-top: 40px;">
     <p style="color: #888; font-size: 1rem; margin-bottom: 12px;">Then, to start it, just type:</p>
-    <div class="code-block" style="font-size: 1.3rem; padding: 28px 36px;">
-      <span class="prompt">$</span> claude
+    <div class="code-block" style="font-size: clamp(1.1rem, 2vw, 1.6rem); padding: 1.5rem 2rem;">
+      <div class="typing-line"><span class="prompt">$ </span><span class="typed" style="--type-steps: 6; --type-duration: 0.8s; --type-delay: 3s;">claude</span></div>
     </div>
   </div>
-  <div class="tip-box" style="max-width: 700px; margin-top: 28px;">
+  <div class="tip-box" style="max-width: 85vw; margin-top: 1.5rem;">
     First launch will ask you to log in. See the next slide.
   </div>
 </div>
 
-<!-- Slide 8: First Launch & Auth -->
-<div class="slide" id="slide-8">
+<!-- Slide 9: First Launch & Auth -->
+<div class="slide" id="slide-9">
   <h2>First Launch &mdash; <span class="accent-purple">Logging In</span></h2>
   <p class="subtitle" style="margin-bottom: 32px;">The first time you run <code style="color:#D4A574; font-family: 'JetBrains Mono', monospace;">claude</code>, it will walk you through authentication.</p>
-  <div class="steps" style="max-width: 800px;">
+  <div class="steps" style="max-width: 85vw;">
     <div class="step">
       <div class="step-number">1</div>
       <div class="step-content">
@@ -561,24 +659,24 @@
       </div>
     </div>
   </div>
-  <div class="tip-box" style="max-width: 800px; margin-top: 24px;">
+  <div class="tip-box" style="max-width: 85vw; margin-top: 1.2rem;">
     If the browser doesn't open automatically, copy the URL shown in the terminal and paste it into your browser manually.
   </div>
 </div>
 
-<!-- Slide 9: Permission Modes -->
-<div class="slide" id="slide-9">
+<!-- Slide 10: Permission Modes -->
+<div class="slide" id="slide-10">
   <h2>Permission <span class="accent-blue">Modes</span></h2>
   <p class="subtitle" style="margin-bottom: 28px;">
     By default, Claude asks permission before every action. You can change this.
   </p>
-  <div class="commands-grid" style="grid-template-columns: 1fr 1fr 1fr; max-width: 1050px;">
+  <div class="commands-grid" style="grid-template-columns: 1fr 1fr 1fr; max-width: 90vw;">
     <div class="command-card" style="border-color: rgba(158,206,106,0.3);">
       <div class="command-name accent-green">auto</div>
       <div class="command-desc">
         Auto-approves actions with <strong style="color:#ccc;">background safety checks</strong> that verify actions align with your request. Best balance of speed and safety.
       </div>
-      <div class="code-block" style="font-size: 0.85rem; margin-top: 12px; padding: 10px 14px; width: 100%;">
+      <div class="code-block" style="font-size: clamp(0.85rem, 1.3vw, 1.1rem); margin-top: 0.8rem; padding: 0.7rem 1rem; width: 100%;">
         <span class="prompt">$</span> claude <span style="color:#9ECE6A;">--auto</span>
       </div>
     </div>
@@ -587,7 +685,7 @@
       <div class="command-desc">
         Skips <strong style="color:#ccc;">all</strong> permission prompts. Maximum speed, no interruptions. The "just let me work" mode.
       </div>
-      <div class="code-block" style="font-size: 0.78rem; margin-top: 12px; padding: 10px 14px; width: 100%;">
+      <div class="code-block" style="font-size: clamp(0.8rem, 1.2vw, 1rem); margin-top: 0.8rem; padding: 0.7rem 1rem; width: 100%;">
         <span class="prompt">$</span> claude <span class="flag">--dangerously-skip-permissions</span>
       </div>
     </div>
@@ -596,20 +694,20 @@
       <div class="command-desc">
         Asks permission for every tool use. Safe but slow &mdash; you'll be clicking "approve" constantly.
       </div>
-      <div class="code-block" style="font-size: 0.85rem; margin-top: 12px; padding: 10px 14px; width: 100%;">
+      <div class="code-block" style="font-size: clamp(0.85rem, 1.3vw, 1.1rem); margin-top: 0.8rem; padding: 0.7rem 1rem; width: 100%;">
         <span class="prompt">$</span> claude
       </div>
     </div>
   </div>
-  <div class="tip-box" style="max-width: 900px; margin-top: 24px;">
+  <div class="tip-box" style="max-width: 85vw; margin-top: 24px;">
     Our recommendation: start with <strong>auto</strong> mode. If you want full speed with zero interruptions, use <strong>--dangerously-skip-permissions</strong> &mdash; the name sounds scary but it's safe for normal use.
   </div>
 </div>
 
-<!-- Slide 10: Why Skip Permissions -->
-<div class="slide" id="slide-10">
+<!-- Slide 11: Why Skip Permissions -->
+<div class="slide" id="slide-11">
   <h2>Why <span class="accent-red">--dangerously-skip-permissions</span><br>isn't actually dangerous</h2>
-  <div class="two-col" style="margin-top: 24px; max-width: 900px;">
+  <div class="two-col" style="margin-top: 24px; max-width: 85vw;">
     <div class="col">
       <div class="big-flag" style="padding: 28px 32px;">
         <h3>What the name implies</h3>
@@ -630,55 +728,74 @@
       </div>
     </div>
   </div>
-  <div class="highlight-box" style="margin-top: 28px; max-width: 900px;">
+  <div class="highlight-box" style="margin-top: 28px; max-width: 85vw;">
     <p style="text-align: center;">
       Anthropic named it this way out of caution. In practice, it makes your work <strong style="color: #D4A574;">10x faster</strong> with no real downside.
     </p>
   </div>
 </div>
 
-<!-- Slide 11: Essential Commands -->
-<div class="slide" id="slide-11">
+<!-- Slide 12: Essential Commands -->
+<div class="slide" id="slide-12">
   <h2>Essential <span class="accent-blue">Commands</span></h2>
-  <p class="subtitle" style="margin-bottom: 32px;">Type these inside a Claude Code session.</p>
-  <div class="commands-grid">
+  <p class="subtitle" style="margin-bottom: 1.5rem;">Type these inside a Claude Code session.</p>
+  <div class="commands-grid" style="grid-template-columns: 1fr 1fr 1fr; max-width: 90vw;">
     <div class="command-card">
       <div class="command-name accent-green">/plan</div>
       <div class="command-desc">
-        Ask Claude to create a detailed plan before doing any work. Great for complex tasks &mdash; review the plan, then approve it.
+        Ask Claude to create a detailed plan before doing any work. Review the plan, then approve it.
       </div>
     </div>
     <div class="command-card">
       <div class="command-name accent-blue">/clear</div>
       <div class="command-desc">
-        Wipe the conversation and start fresh. Use this when Claude gets confused or you want to switch topics entirely.
+        Wipe the conversation and start fresh. Use when Claude gets confused or you want to switch topics.
       </div>
     </div>
     <div class="command-card">
       <div class="command-name accent-purple">/compact</div>
       <div class="command-desc">
-        Compress the conversation to save memory. Use this during long sessions so Claude doesn't forget earlier context.
+        Compress the conversation to save memory. Use during long sessions so Claude stays sharp.
       </div>
     </div>
     <div class="command-card">
       <div class="command-name accent-red">/resume</div>
       <div class="command-desc">
-        Pick up where you left off from a previous session. Claude remembers what it was working on last time.
+        Pick up where you left off from a previous session. Claude remembers what it was working on.
+      </div>
+    </div>
+    <div class="command-card">
+      <div class="command-name accent">/exit</div>
+      <div class="command-desc">
+        Quit Claude Code and return to your normal terminal. You can also just close the terminal window.
+      </div>
+    </div>
+    <div class="command-card">
+      <div class="command-name" style="color: #ccc;">Esc &nbsp;Esc</div>
+      <div class="command-desc">
+        Press Escape twice quickly. If Claude is working, it stops it mid-task. If Claude is idle, it opens previous prompts so you can restore a conversation or undo changes.
       </div>
     </div>
   </div>
 </div>
 
-<!-- Slide 12: Quick Workflow -->
-<div class="slide" id="slide-12">
+<!-- Slide 13: Quick Workflow -->
+<div class="slide" id="slide-13">
   <h2>Your Typical <span class="accent">Workflow</span></h2>
   <div class="steps" style="margin-top: 12px;">
     <div class="step">
       <div class="step-number">1</div>
       <div class="step-content">
-        <h3>Open Terminal, navigate to your project</h3>
-        <div class="code-block" style="margin-top: 8px; font-size: 1rem;">
-          <span class="prompt">$</span> cd ~/my-project
+        <h3>Open Terminal, go to your project folder</h3>
+        <p style="display: flex; align-items: center; gap: 0.8rem;">
+          <svg width="24" height="24" viewBox="0 0 48 48" fill="none"><rect width="48" height="48" rx="10" fill="#1a1a1a"/><rect x="2" y="2" width="44" height="44" rx="9" fill="#000" stroke="#333" stroke-width="1"/><text x="8" y="18" fill="#9ECE6A" font-family="monospace" font-size="11" font-weight="bold">&gt;_</text></svg>
+          <strong style="color:#aaa;">Mac: Terminal</strong>
+          &nbsp;&nbsp;
+          <svg width="24" height="24" viewBox="0 0 48 48" fill="none"><rect width="48" height="48" rx="10" fill="#012456"/><path d="M12 16 L22 22 L12 28 Z" fill="#7AA2F7" opacity="0.9"/><rect x="24" y="26" width="14" height="2" rx="1" fill="#7AA2F7" opacity="0.7"/></svg>
+          <strong style="color:#aaa;">Windows: PowerShell</strong>
+        </p>
+        <div class="code-block" style="margin-top: 0.5rem; font-size: clamp(0.95rem, 1.5vw, 1.2rem);">
+          <span class="prompt">$</span> mkdir my-project<br><span class="prompt">$</span> cd my-project
         </div>
       </div>
     </div>
@@ -686,16 +803,16 @@
       <div class="step-number">2</div>
       <div class="step-content">
         <h3>Launch Claude Code</h3>
-        <div class="code-block" style="margin-top: 8px; font-size: 1rem;">
-          <span class="prompt">$</span> claude <span style="color:#9ECE6A;">--auto</span> &nbsp;&nbsp;<span class="comment"># or --dangerously-skip-permissions for full speed</span>
+        <div class="code-block" style="margin-top: 0.5rem; font-size: clamp(0.95rem, 1.5vw, 1.2rem);">
+          <span class="prompt">$</span> claude <span style="color:#9ECE6A;">--auto</span>
         </div>
       </div>
     </div>
     <div class="step">
       <div class="step-number">3</div>
       <div class="step-content">
-        <h3>Tell it what you want &mdash; in plain English</h3>
-        <div class="code-block" style="margin-top: 8px; font-size: 1rem;">
+        <h3>Tell it what you want &mdash; in plain English (or Spanish!)</h3>
+        <div class="code-block" style="margin-top: 0.5rem; font-size: clamp(0.95rem, 1.5vw, 1.2rem);">
           <span class="comment">"Read all the files in this folder and write me a summary of what this project does."</span>
         </div>
       </div>
@@ -710,14 +827,14 @@
   </div>
 </div>
 
-<!-- Slide 13: Tips -->
-<div class="slide" id="slide-13">
+<!-- Slide 14: Tips -->
+<div class="slide" id="slide-14">
   <h2>Pro Tips</h2>
   <div class="commands-grid">
     <div class="command-card">
       <div class="command-name" style="color: #D4A574;">Be Specific</div>
       <div class="command-desc">
-        "Refactor the auth module to use JWT" works better than "make the code better." The more context, the better the output.
+        "Write me a budget tracker in Excel format" works better than "help me with my budget." The more detail you give, the better the result.
       </div>
     </div>
     <div class="command-card">
@@ -738,13 +855,266 @@
         Always <code style="color:#F7768E;">cd</code> into your project before launching Claude. It reads the surrounding files for context.
       </div>
     </div>
+    <div class="command-card" style="grid-column: 1 / -1;">
+      <div class="command-name accent-red">Paste Images with Ctrl+V</div>
+      <div class="command-desc">
+        You can paste screenshots, diagrams, or photos directly into Claude Code. It can read and understand images &mdash; great for asking "what's wrong with this?" or "recreate this design."
+      </div>
+    </div>
   </div>
 </div>
 
-<!-- Slide 14: Recap -->
-<div class="slide" id="slide-14">
+<!-- Slide 15: Prompting Tips -->
+<div class="slide" id="slide-15">
+  <h2>How to <span class="accent">Talk</span> to Claude</h2>
+  <p class="subtitle" style="margin-bottom: 1.5rem;">Better prompts = better results. Here are some patterns that work.</p>
+  <div class="commands-grid" style="max-width: 90vw;">
+    <div class="command-card">
+      <div class="command-name" style="color: #9ECE6A;">Give it a role</div>
+      <div class="code-block" style="font-size: clamp(0.85rem, 1.2vw, 1rem); padding: 0.7rem 1rem; width: 100%; margin-top: 0.5rem;">
+        <span class="comment">"You are a financial analyst. Review this spreadsheet and flag anything unusual."</span>
+      </div>
+    </div>
+    <div class="command-card">
+      <div class="command-name" style="color: #7AA2F7;">Be specific about the output</div>
+      <div class="code-block" style="font-size: clamp(0.85rem, 1.2vw, 1rem); padding: 0.7rem 1rem; width: 100%; margin-top: 0.5rem;">
+        <span class="comment">"Summarize this in 5 bullet points. Keep each under 20 words."</span>
+      </div>
+    </div>
+    <div class="command-card">
+      <div class="command-name" style="color: #D4A574;">Break big tasks into steps</div>
+      <div class="code-block" style="font-size: clamp(0.85rem, 1.2vw, 1rem); padding: 0.7rem 1rem; width: 100%; margin-top: 0.5rem;">
+        <span class="comment">"First, read all the files. Then, list what each one does. Finally, suggest improvements."</span>
+      </div>
+    </div>
+    <div class="command-card">
+      <div class="command-name" style="color: #F7768E;">Give examples of what you want</div>
+      <div class="code-block" style="font-size: clamp(0.85rem, 1.2vw, 1rem); padding: 0.7rem 1rem; width: 100%; margin-top: 0.5rem;">
+        <span class="comment">"Write it in this style: 'Q3 revenue grew 12% YoY, driven by enterprise expansion.'"</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Slide 16: Meta Prompting -->
+<div class="slide" id="slide-16">
+  <h2><span class="accent-red">Meta</span> Prompting</h2>
+  <p class="subtitle" style="margin-bottom: 1.5rem;">
+    The most powerful trick: don't write the prompt yourself.<br>
+    Ask the AI to write the prompt for you.
+  </p>
+  <div class="two-col" style="max-width: 90vw;">
+    <div class="col">
+      <div class="command-card" style="height: 100%;">
+        <div class="command-name" style="color: #888;">Normal prompting</div>
+        <div class="code-block" style="font-size: clamp(0.85rem, 1.2vw, 1rem); padding: 0.8rem 1rem; width: 100%; margin-top: 0.5rem;">
+          <span class="comment">"Build me a website for my bakery."</span>
+        </div>
+        <div class="command-desc" style="margin-top: 0.8rem;">
+          You do your best to describe what you want. It works, but Claude has to guess a lot of details.
+        </div>
+      </div>
+    </div>
+    <div class="col">
+      <div class="command-card" style="border-color: rgba(247,118,142,0.3); height: 100%;">
+        <div class="command-name accent-red">Meta prompting</div>
+        <div class="code-block" style="font-size: clamp(0.85rem, 1.2vw, 1rem); padding: 0.8rem 1rem; width: 100%; margin-top: 0.5rem;">
+          <span class="comment">"I want to build a website for my bakery. Before you start, ask me all the questions you need to write the perfect prompt for this task. Then use that prompt."</span>
+        </div>
+        <div class="command-desc" style="margin-top: 0.8rem;">
+          Claude interviews you first, builds a detailed prompt from your answers, then executes it. Much better results.
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="tip-box" style="max-width: 90vw; margin-top: 1.2rem;">
+    You can even go one level deeper: "Write me a prompt that I can paste into a new Claude session to build X." &mdash; great for reusable workflows.
+  </div>
+</div>
+
+<!-- Slide 17: Context Management -->
+<div class="slide" id="slide-17">
+  <h2>Managing <span class="accent-purple">Context</span></h2>
+  <p class="subtitle" style="margin-bottom: 1.5rem;">Claude has a memory limit per session. Here's how to stay in control.</p>
+  <div class="commands-grid" style="max-width: 90vw;">
+    <div class="command-card" style="border-color: rgba(187,154,247,0.3);">
+      <div class="command-name accent-purple">CLAUDE.md</div>
+      <div class="command-desc">
+        A file you put in your project folder. Claude reads it every time it starts. Use it for standing instructions &mdash; "always write in Spanish", "our database is Postgres", "don't touch the /legacy folder."
+      </div>
+    </div>
+    <div class="command-card" style="border-color: rgba(122,162,247,0.3);">
+      <div class="command-name accent-blue">/compact</div>
+      <div class="command-desc">
+        When the conversation gets long, Claude starts forgetting earlier parts. Hit <strong style="color:#ccc;">/compact</strong> to compress the conversation &mdash; it keeps the important stuff and drops the noise.
+      </div>
+    </div>
+    <div class="command-card" style="border-color: rgba(158,206,106,0.3);">
+      <div class="command-name accent-green">/clear + /resume</div>
+      <div class="command-desc">
+        Use <strong style="color:#ccc;">/clear</strong> to start a fresh conversation when switching topics. Use <strong style="color:#ccc;">/resume</strong> next time you open Claude to pick up where you left off.
+      </div>
+    </div>
+    <div class="command-card" style="border-color: rgba(212,165,116,0.3);">
+      <div class="command-name accent">Memory</div>
+      <div class="command-desc">
+        Say "remember that I prefer tables over bullet points" and Claude will save it. It carries your preferences across sessions automatically.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Slide 18: Going Deeper Intro -->
+<div class="slide" id="slide-18">
+  <h2>The Rabbit Hole Goes <span class="accent">Deeper</span></h2>
+  <p class="subtitle" style="margin-bottom: 2rem;">
+    Everything so far is enough to get started.<br>
+    But Claude Code has a whole ecosystem of advanced features<br>
+    that can take your productivity even further.
+  </p>
+  <ul class="benefit-list" style="max-width: 85vw;">
+    <li>
+      <div class="benefit-icon" style="background: rgba(122,162,247,0.12); color: #7AA2F7;">&#128268;</div>
+      <span><strong style="color:#ccc;">MCPs</strong> &mdash; connect Claude to any external tool</span>
+    </li>
+    <li>
+      <div class="benefit-icon" style="background: rgba(158,206,106,0.12); color: #9ECE6A;">&#9889;</div>
+      <span><strong style="color:#ccc;">Skills</strong> &mdash; reusable one-word workflows</span>
+    </li>
+    <li>
+      <div class="benefit-icon" style="background: rgba(212,165,116,0.12); color: #D4A574;">&#129302;</div>
+      <span><strong style="color:#ccc;">Agents &amp; Subagents</strong> &mdash; parallel AI workers</span>
+    </li>
+    <li>
+      <div class="benefit-icon" style="background: rgba(187,154,247,0.12); color: #BB9AF7;">&#128101;</div>
+      <span><strong style="color:#ccc;">Team Agents</strong> &mdash; multiple Claudes collaborating</span>
+    </li>
+  </ul>
+</div>
+
+<!-- Slide 19: MCPs -->
+<div class="slide" id="slide-19">
+  <h2><span class="accent-blue">MCPs</span> &mdash; Model Context Protocol</h2>
+  <p class="subtitle" style="margin-bottom: 2rem;">
+    Think of MCPs as <strong style="color:#ccc;">plugins</strong> for Claude Code.<br>
+    They let Claude reach out and interact with the world beyond your terminal.
+  </p>
+  <div class="commands-grid" style="max-width: 90vw;">
+    <div class="command-card">
+      <div class="command-name" style="color: #ccc;">What can they connect to?</div>
+      <div class="command-desc" style="font-size: clamp(0.95rem, 1.4vw, 1.15rem); line-height: 1.8;">
+        &bull; Your <strong style="color:#7AA2F7;">Google Calendar</strong> &mdash; "schedule a meeting for Friday"<br>
+        &bull; <strong style="color:#7AA2F7;">Slack</strong> &mdash; "summarize what happened in #engineering today"<br>
+        &bull; <strong style="color:#7AA2F7;">Databases</strong> &mdash; "show me users who signed up this week"<br>
+        &bull; <strong style="color:#7AA2F7;">Your browser</strong> &mdash; "go to this page and fill out the form"<br>
+        &bull; <strong style="color:#7AA2F7;">Any API</strong> &mdash; if it has an endpoint, Claude can talk to it
+      </div>
+    </div>
+    <div class="command-card">
+      <div class="command-name" style="color: #ccc;">How it works</div>
+      <div class="command-desc" style="font-size: clamp(0.95rem, 1.4vw, 1.15rem); line-height: 1.8;">
+        MCPs run as small servers on your machine. You add them to your Claude Code config, and suddenly Claude has new abilities.<br><br>
+        There's a growing open-source ecosystem &mdash; hundreds of MCPs for popular tools, or you can build your own.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Slide 20: Skills -->
+<div class="slide" id="slide-20">
+  <h2><span class="accent-green">Skills</span> &mdash; One-Word Workflows</h2>
+  <p class="subtitle" style="margin-bottom: 2rem;">
+    Package a complex multi-step workflow into a single slash command.<br>
+    Type it once, and Claude handles the rest.
+  </p>
+  <div class="commands-grid" style="grid-template-columns: 1fr 1fr 1fr; max-width: 90vw;">
+    <div class="command-card">
+      <div class="code-block" style="font-size: clamp(1rem, 1.5vw, 1.3rem); padding: 0.8rem 1rem; width: 100%; text-align: center;">
+        <span style="color:#9ECE6A;">/weekly-report</span>
+      </div>
+      <div class="command-desc" style="margin-top: 0.8rem;">
+        Gathers your project updates and generates a formatted summary &mdash; ready to send to your team.
+      </div>
+    </div>
+    <div class="command-card">
+      <div class="code-block" style="font-size: clamp(1rem, 1.5vw, 1.3rem); padding: 0.8rem 1rem; width: 100%; text-align: center;">
+        <span style="color:#9ECE6A;">/save-progress</span>
+      </div>
+      <div class="command-desc" style="margin-top: 0.8rem;">
+        Saves all your current work with a description of what changed &mdash; like a checkpoint you can go back to.
+      </div>
+    </div>
+    <div class="command-card">
+      <div class="code-block" style="font-size: clamp(1rem, 1.5vw, 1.3rem); padding: 0.8rem 1rem; width: 100%; text-align: center;">
+        <span style="color:#9ECE6A;">/your-own</span>
+      </div>
+      <div class="command-desc" style="margin-top: 0.8rem;">
+        Create your own custom skills for any workflow your team needs. Share them across your organization.
+      </div>
+    </div>
+  </div>
+  <div class="tip-box" style="max-width: 90vw; margin-top: 1.5rem;">
+    Skills are just text files that tell Claude what to do. No coding required to create them.
+  </div>
+</div>
+
+<!-- Slide 21: Agents & Subagents -->
+<div class="slide" id="slide-21">
+  <h2><span class="accent">Agents</span> &amp; <span class="accent">Subagents</span></h2>
+  <p class="subtitle" style="margin-bottom: 2rem;">
+    Claude can spawn other Claudes to work on subtasks in parallel.<br>
+    Like delegating to a team &mdash; but the team is instant and infinite.
+  </p>
+  <div class="two-col" style="max-width: 90vw;">
+    <div class="col">
+      <div class="command-card" style="border-color: rgba(212,165,116,0.3); height: 100%;">
+        <div class="command-name accent">How it works</div>
+        <div class="command-desc" style="font-size: clamp(0.95rem, 1.4vw, 1.15rem); line-height: 1.8;">
+          You give Claude a big task. It breaks it down, launches specialized subagents for each piece, and combines the results.<br><br>
+          <strong style="color:#ccc;">Example:</strong> "Refactor this project" &mdash; Claude spawns one agent to update the tests, another to fix the code, and another to update the docs. All at the same time.
+        </div>
+      </div>
+    </div>
+    <div class="col">
+      <div class="command-card" style="border-color: rgba(212,165,116,0.3); height: 100%;">
+        <div class="command-name accent">Why it matters</div>
+        <div class="command-desc" style="font-size: clamp(0.95rem, 1.4vw, 1.15rem); line-height: 1.8;">
+          &bull; Tasks that would take hours finish in minutes<br>
+          &bull; Each agent is focused on one thing &mdash; better results<br>
+          &bull; You don't manage them &mdash; Claude coordinates everything<br>
+          &bull; Works in isolated copies of your code so nothing breaks
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Slide 22: Team Agents -->
+<div class="slide" id="slide-22">
+  <h2><span class="accent-purple">Team Agents</span></h2>
+  <p class="subtitle" style="margin-bottom: 2rem;">
+    Run multiple Claude Code sessions that can find each other,<br>
+    send messages, and work together on the same project.
+  </p>
+  <div class="command-card" style="max-width: 85vw; border-color: rgba(187,154,247,0.3);">
+    <div class="command-desc" style="font-size: clamp(1rem, 1.5vw, 1.25rem); line-height: 2;">
+      <strong style="color: #BB9AF7;">Terminal 1:</strong> &nbsp;"Claude, build the backend API for user authentication"<br>
+      <strong style="color: #9ECE6A;">Terminal 2:</strong> &nbsp;"Claude, build the frontend login page"<br>
+      <strong style="color: #D4A574;">Terminal 3:</strong> &nbsp;"Claude, write the integration tests for both"<br><br>
+      <span style="color: #888;">Each Claude instance knows what the others are working on. They coordinate automatically so nothing conflicts.</span>
+    </div>
+  </div>
+  <div class="highlight-box" style="margin-top: 1.5rem; max-width: 85vw;">
+    <p style="text-align: center;">
+      It's like having a dev team that works at the speed of thought &mdash; and never needs a standup.
+    </p>
+  </div>
+</div>
+
+<!-- Slide 23: Recap -->
+<div class="slide" id="slide-23">
   <h2>Recap</h2>
-  <div class="steps" style="max-width: 700px;">
+  <div class="steps" style="max-width: 85vw;">
     <div class="step">
       <div class="step-number" style="background: rgba(158,206,106,0.15); border-color: rgba(158,206,106,0.4); color: #9ECE6A;">&#10003;</div>
       <div class="step-content">
@@ -780,18 +1150,23 @@
 <!-- Navigation -->
 <div class="nav">
   <button onclick="prevSlide()" aria-label="Previous slide">&#8592;</button>
-  <span class="slide-counter" id="counter">1 / 14</span>
+  <span class="slide-counter" id="counter">1 / 23</span>
   <button onclick="nextSlide()" aria-label="Next slide">&#8594;</button>
 </div>
 
 <script>
   let current = 1;
-  const total = 14;
+  const total = 23;
 
   function showSlide(n) {
     document.querySelectorAll('.slide').forEach(s => s.classList.remove('active'));
     const slide = document.getElementById('slide-' + n);
     if (slide) {
+      // Reset typing animations by cloning .typed elements
+      slide.querySelectorAll('.typed').forEach(el => {
+        const clone = el.cloneNode(true);
+        el.parentNode.replaceChild(clone, el);
+      });
       slide.classList.add('active');
       document.getElementById('counter').textContent = n + ' / ' + total;
     }
